@@ -18,7 +18,7 @@ La plateforme permet aux étudiants concernés de consulter les matières option
 
 - **Étudiant :** consulte les options, s'inscrit et peut annuler son inscription pendant la période autorisée.
 - **Secrétaire :** inscrit les étudiants redoublants.
-- **Coordinateur pédagogique :** gère les matières optionnelles, les capacités et les inscriptions exceptionnelles autorisées.
+- **Responsable pédagogique:** gère les matières optionnelles, les capacités et les inscriptions exceptionnelles autorisées.
 - **Enseignant :** consulte la liste des étudiants inscrits à ses matières.
 
 ## Principales fonctionnalités
@@ -50,7 +50,7 @@ matieres-optionnelles/
 │   ├── exigences.md
 │   └── stories/
 │
-├── docs/tp/
+├── tp/
 │   ├── TP1-cadrage.md
 │   ├── fatma_ben_hamouda__M1.md
 │   ├── eya_feki__M2.md
