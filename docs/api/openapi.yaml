@@ -1,0 +1,71 @@
+openapi: 3.0.3
+info:
+  title: Inscription aux matières optionnelles
+  version: 1.0.0
+paths:
+  /inscriptions:
+    post:
+      summary: S'inscrire à une option (US-02)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DemandeInscription"
+      responses:
+        "201":
+          description: Inscription confirmée immédiatement
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Inscription"
+        "400":
+          description: Demande refusée par une règle (période, étudiant non éligible, prérequis, crédits, créneau, option quittée)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
+        "409":
+          description: Conflit avec l'état de l'option (option pleine, places réservées à un autre parcours, place libérée depuis moins de 24 h, déjà inscrit)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
+components:
+  schemas:
+    DemandeInscription:
+      type: object
+      required: [etudiant, option]
+      properties:
+        etudiant:
+          type: string
+          example: Sami
+        option:
+          type: string
+          example: O1
+    Inscription:
+      type: object
+      properties:
+        etudiant:
+          type: string
+          example: Sami
+        option:
+          type: string
+          example: O1
+        credits:
+          type: integer
+          example: 3
+        date:
+          type: string
+          format: date-time
+          example: "2027-01-18T10:00:00"
+        statut:
+          type: string
+          enum: [confirmée]
+          example: confirmée
+    Erreur:
+      type: object
+      properties:
+        message:
+          type: string
+          example: 12 crédits d'options maximum.
