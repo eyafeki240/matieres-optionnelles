@@ -1,0 +1,55 @@
+Membre 3 – Responsable pédagogique
+
+1. User Stories – Responsable pédagogique (Q2)
+
+US-RP-01 : Gestion de l’offre des matières optionnelles
+
+En tant que responsable pédagogique, je veux gérer l’offre des matières optionnelles afin de définir les matières proposées aux étudiants pendant le semestre 2.
+
+Source : D4
+
+US-RP-02 : Suivi des inscriptions
+
+En tant que responsable pédagogique, je veux suivre les inscriptions des étudiants dans les différentes matières optionnelles afin de connaître la répartition des étudiants par matière.
+
+Source : D5
+
+US-RP-03 : Vérification des prérequis
+
+En tant que responsable pédagogique, je veux que les inscriptions respectent les prérequis des matières afin de garantir que les étudiants remplissent les conditions nécessaires.
+
+Source : D8
+
+US-RP-04 : Vérification des places disponibles
+
+En tant que responsable pédagogique, je veux que les inscriptions respectent le nombre de places disponibles afin d’éviter le dépassement de la capacité des matières.
+
+Source : D8
+
+US-RP-05 : Vérification des emplois du temps
+
+En tant que responsable pédagogique, je veux que les inscriptions respectent les contraintes des emplois du temps afin d’éviter les conflits entre les matières choisies.
+
+Source : D8
+
+US-RP-06 : Équité des inscriptions
+
+En tant que responsable pédagogique, je veux garantir l’équité dans la répartition des places entre les étudiants afin d’éviter les situations injustes lors des inscriptions.
+
+Source : D9 et D11
+
+Remarque : les règles précises permettant de garantir l’équité doivent être validées avec le client.
+
+⸻
+
+2. Priorisation du Backlog (Q7)
+
+Les priorités proposées sont les suivantes :
+
+User Story	Priorité	Justification
+US-RP-01 – Gestion de l’offre	Must	Nécessaire pour définir les matières optionnelles proposées.
+US-RP-02 – Suivi des inscriptions	Must	Le responsable pédagogique doit suivre les inscriptions.
+US-RP-03 – Vérification des prérequis	Must	Condition nécessaire au respect des règles d’inscription.
+US-RP-04 – Vérification des places disponibles	Must	Évite les inscriptions au-delà des capacités disponibles.
+US-RP-05 – Vérification des emplois du temps	Must	Évite les conflits entre les matières.
+US-RP-06 – Équité des inscriptions	Must	Répond au besoin d’équité exprimé par le client.
