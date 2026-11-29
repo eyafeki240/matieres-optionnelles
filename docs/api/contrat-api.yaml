@@ -1,0 +1,53 @@
+
+openapi: 3.0.0
+info:
+  title: API de gestion des inscriptions
+  description: API permettant au responsable pedagogique de consulter les inscriptions aux matieres optionnelles.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8000
+
+paths:
+  /api/inscriptions:
+    get:
+      summary: Consulter les inscriptions
+      description: Permet de consulter les etudiants inscrits a une matiere optionnelle.
+      parameters:
+        - name: matiereId
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Identifiant de la matiere optionnelle
+      responses:
+        '200':
+          description: Liste des inscriptions recuperee avec succes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  matiereId:
+                    type: string
+                  nomMatiere:
+                    type: string
+                  nombreInscrits:
+                    type: integer
+                  inscriptions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        idEtudiant:
+                          type: string
+                        nom:
+                          type: string
+                        prenom:
+                          type: string
+        '400':
+          description: Requete invalide
+        '404':
+          description: Matiere introuvable
+
+  
