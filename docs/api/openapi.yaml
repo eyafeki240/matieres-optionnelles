@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Inscription aux matières optionnelles
-  version: 1.0.0
+  version: 1.1.0
 paths:
   /inscriptions:
     post:
@@ -20,17 +20,56 @@ paths:
               schema:
                 $ref: "#/components/schemas/Inscription"
         "400":
-          description: Demande refusée par une règle (période, étudiant non éligible, prérequis, crédits, créneau, option quittée)
+          description: Demande refusée par une règle (période, éligibilité, prérequis, crédits, créneau ou option quittée)
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Erreur"
         "409":
-          description: Conflit avec l'état de l'option (option pleine, places réservées à un autre parcours, place libérée depuis moins de 24 h, déjà inscrit)
+          description: Conflit avec l'état de l'option (option pleine, places réservées, place libérée depuis moins de 24 h)
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Erreur"
+
+  /enseignant/options/{optionId}/inscriptions:
+    get:
+      summary: Consulter les inscrits à une option de l'enseignant (US-12)
+      description: Retourne la liste des étudiants inscrits uniquement si l'option appartient à l'enseignant authentifié. Consultation seule, sans modification des inscriptions.
+      parameters:
+        - name: optionId
+          in: path
+          required: true
+          description: Identifiant de la matière optionnelle
+          schema:
+            type: string
+          example: O1
+      responses:
+        "200":
+          description: Liste des étudiants inscrits récupérée
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListeInscrits"
+        "401":
+          description: Enseignant non authentifié
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
+        "403":
+          description: L'option ne fait pas partie des options de cet enseignant
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
+        "404":
+          description: Option introuvable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
+
 components:
   schemas:
     DemandeInscription:
@@ -63,9 +102,35 @@ components:
           type: string
           enum: [confirmée]
           example: confirmée
+    ListeInscrits:
+      type: object
+      required: [optionId, etudiants]
+      properties:
+        optionId:
+          type: string
+          example: O1
+        nomOption:
+          type: string
+          example: Machine Learning
+        etudiants:
+          type: array
+          items:
+            $ref: "#/components/schemas/EtudiantInscrit"
+    EtudiantInscrit:
+      type: object
+      properties:
+        id:
+          type: string
+          example: E001
+        nom:
+          type: string
+          example: Ben Ali
+        prenom:
+          type: string
+          example: Sami
     Erreur:
       type: object
       properties:
         message:
           type: string
-          example: 12 crédits d'options maximum.
+          example: Accès refusé : cette option ne vous appartient pas.
