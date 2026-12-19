@@ -1,0 +1,91 @@
+
+from datetime import datetime
+from typing import Literal
+
+from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
+from fastapi.openapi.utils import get_openapi
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel
+
+from app.exceptions import RegleNonRespectee, Conflit
+
+
+class DemandeInscription(BaseModel):
+    etudiant: str
+    option: str
+
+
+class Inscription(BaseModel):
+    etudiant: str
+    option: str
+    credits: int
+    date: datetime
+    statut: Literal["confirmée"]
+
+
+class Erreur(BaseModel):
+    message: str
+
+
+def creer_app(service):
+    app = FastAPI(
+        title="API Inscription aux matières optionnelles",
+        version="1.0.0"
+    )
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_exception_handler(request, exc):
+        return JSONResponse(
+            status_code=400,
+            content={
+                "message": "Données de la demande invalides"
+            }
+        )
+
+    @app.post(
+        "/inscriptions",
+        status_code=201,
+        response_model=Inscription,
+        responses={
+            400: {"model": Erreur},
+            409: {"model": Erreur}
+        }
+    )
+    def inscrire(demande: DemandeInscription):
+        try:
+            resultat = service.inscrire(demande)
+            return resultat
+
+        except RegleNonRespectee as erreur:
+            return JSONResponse(
+                status_code=400,
+                content={"message": str(erreur)}
+            )
+
+        except Conflit as erreur:
+            return JSONResponse(
+                status_code=409,
+                content={"message": str(erreur)}
+            )
+
+    def personnaliser_openapi():
+        if app.openapi_schema:
+            return app.openapi_schema
+
+        schema = get_openapi(
+            title=app.title,
+            version=app.version,
+            routes=app.routes
+        )
+
+        schema["paths"]["/inscriptions"]["post"]["responses"].pop(
+            "422", None
+        )
+
+        app.openapi_schema = schema
+        return app.openapi_schema
+
+    app.openapi = personnaliser_openapi
+
+    return app
