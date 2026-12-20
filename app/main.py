@@ -30,8 +30,8 @@ class Erreur(BaseModel):
 
 def creer_app(service):
     app = FastAPI(
-        title="API Inscription aux matières optionnelles",
-        version="1.0.0"
+        title="Inscription aux matières optionnelles",
+        version="1.1.0"
     )
 
     @app.exception_handler(RequestValidationError)
