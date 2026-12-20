@@ -1,4 +1,5 @@
-
+import pytest
+from app.models import Inscription
 from datetime import datetime
 
 from fastapi.testclient import TestClient
@@ -166,3 +167,12 @@ def test_integration_option_complete():
 
     assert reponse.status_code == 409
     assert reponse.json()["message"] == "Cette option est complète."
+@pytest.mark.xfail(reason="En attente : Eya doit mettre 'déjà inscrit' avant les créneaux dans service.py")
+def test_integration_deja_inscrit_409():
+    repository = initialiser_repository()
+    repository.enregistrer_inscription(
+        Inscription("Sami", "O1", datetime(2027, 1, 18, 9, 30))
+    )
+    service = ServiceInscription(repository, horloge=lambda: datetime(2027, 1, 18, 10, 0))
+    r = creer_client(service).post("/inscriptions", json={"etudiant": "Sami", "option": "O1"})
+    assert r.status_code == 409
