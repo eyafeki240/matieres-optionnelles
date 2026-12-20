@@ -5,7 +5,8 @@ from fastapi.testclient import TestClient
 
 from app.main import creer_app
 from app.exceptions import RegleNonRespectee, Conflit
-
+from app.data import initialiser_repository
+from app.service import ServiceInscription
 
 class FauxService:
     def __init__(self, resultat=None, erreur=None):
@@ -100,3 +101,68 @@ def test_contrat_openapi():
     assert "400" in reponses
     assert "409" in reponses
     assert "422" not in reponses
+
+def test_integration_inscription_sami_o1():
+    repository = initialiser_repository()
+
+    service = ServiceInscription(
+        repository,
+        horloge=lambda: datetime(2027, 1, 18, 9, 0)
+    )
+
+    client = creer_client(service)
+
+    reponse = client.post(
+        "/inscriptions",
+        json={"etudiant": "Sami", "option": "O1"}
+    )
+
+    assert reponse.status_code == 201
+
+    resultat = reponse.json()
+
+    assert resultat["etudiant"] == "Sami"
+    assert resultat["option"] == "O1"
+    assert resultat["credits"] == 3
+    assert resultat["statut"] == "confirmée"
+
+    inscriptions = repository.inscriptions_etudiant("Sami")
+
+    assert len(inscriptions) == 1
+    assert inscriptions[0].option_id == "O1"
+
+def test_integration_etudiant_redoublant():
+    repository = initialiser_repository()
+
+    service = ServiceInscription(
+        repository,
+        horloge=lambda: datetime(2027, 1, 18, 9, 0)
+    )
+
+    client = creer_client(service)
+
+    reponse = client.post(
+        "/inscriptions",
+        json={"etudiant": "Rim", "option": "O1"}
+    )
+
+    assert reponse.status_code == 400
+    assert "redoublants" in reponse.json()["message"]
+
+def test_integration_option_complete():
+    repository = initialiser_repository()
+
+    service = ServiceInscription(
+        repository,
+        horloge=lambda: datetime(2027, 1, 18, 9, 0)
+    )
+
+    client = creer_client(service)
+
+    reponse = client.post(
+        "/inscriptions",
+        json={"etudiant": "Karim", "option": "O6"}
+    )
+
+    assert reponse.status_code == 409
+    assert reponse.json()["message"] == "Cette option est complète."
