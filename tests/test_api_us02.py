@@ -176,3 +176,29 @@ def test_integration_deja_inscrit_409():
     service = ServiceInscription(repository, horloge=lambda: datetime(2027, 1, 18, 10, 0))
     r = creer_client(service).post("/inscriptions", json={"etudiant": "Sami", "option": "O1"})
     assert r.status_code == 409
+
+
+
+def creer_client_reel(maintenant):
+    service = ServiceInscription(
+        initialiser_repository(), horloge=lambda: maintenant
+    )
+    return creer_client(service)
+
+
+def test_integration_periode_fermee_400():
+    client = creer_client_reel(datetime(2027, 1, 17, 23, 0))
+    r = client.post("/inscriptions", json={"etudiant": "Sami", "option": "O1"})
+    assert r.status_code == 400
+
+
+def test_integration_place_liberee_moins_de_24h_409():
+    client = creer_client_reel(datetime(2027, 1, 19, 12, 0))
+    r = client.post("/inscriptions", json={"etudiant": "Sami", "option": "O7"})
+    assert r.status_code == 409
+
+
+def test_integration_places_ouvertes_a_18h_201():
+    client = creer_client_reel(datetime(2027, 1, 22, 18, 0))
+    r = client.post("/inscriptions", json={"etudiant": "Sami", "option": "O5"})
+    assert r.status_code == 201
