@@ -1,28 +1,78 @@
 
-openapi: 3.0.0
+openapi: 3.0.3
+
 info:
-  title: API de gestion des inscriptions
-  description: API permettant au responsable pedagogique de consulter les inscriptions aux matieres optionnelles.
-  version: 1.0.0
+  title: API de gestion des matières optionnelles
+  description: API permettant de gérer les inscriptions aux matières optionnelles.
+  version: 1.1.0
 
 servers:
   - url: http://localhost:8000
+    description: Serveur local
 
 paths:
+
+  /inscriptions:
+    post:
+      summary: S'inscrire à une matière optionnelle
+      description: Permet à un étudiant de s'inscrire à une option après vérification des règles métier de l'US-02.
+      operationId: inscrireEtudiant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DemandeInscription"
+            example:
+              etudiant: Sami
+              option: O1
+      responses:
+        "201":
+          description: Inscription confirmée avec succès
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Inscription"
+              example:
+                etudiant: Sami
+                option: O1
+                credits: 3
+                date: "2027-01-18T10:00:00"
+                statut: confirmée
+
+        "400":
+          description: Demande refusée à cause d'une règle métier ou de données invalides
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
+              example:
+                message: L'étudiant ne respecte pas les conditions d'inscription.
+
+        "409":
+          description: Conflit avec la disponibilité ou l'état de l'option
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
+              example:
+                message: L'option est complète.
+
   /api/inscriptions:
     get:
       summary: Consulter les inscriptions
-      description: Permet de consulter les etudiants inscrits a une matiere optionnelle.
+      description: Permet de consulter les étudiants inscrits à une matière optionnelle.
+      operationId: consulterInscriptions
       parameters:
         - name: matiereId
           in: query
           required: false
           schema:
             type: string
-          description: Identifiant de la matiere optionnelle
+          description: Identifiant de la matière optionnelle
       responses:
-        '200':
-          description: Liste des inscriptions recuperee avec succes
+        "200":
+          description: Liste des inscriptions récupérée avec succès
           content:
             application/json:
               schema:
@@ -45,9 +95,54 @@ paths:
                           type: string
                         prenom:
                           type: string
-        '400':
-          description: Requete invalide
-        '404':
-          description: Matiere introuvable
+        "400":
+          description: Requête invalide
+        "404":
+          description: Matière introuvable
 
-  
+components:
+  schemas:
+
+    DemandeInscription:
+      type: object
+      required:
+        - etudiant
+        - option
+      properties:
+        etudiant:
+          type: string
+          description: Identifiant ou nom de l'étudiant
+          example: Sami
+        option:
+          type: string
+          description: Identifiant de la matière optionnelle
+          example: O1
+
+    Inscription:
+      type: object
+      properties:
+        etudiant:
+          type: string
+          example: Sami
+        option:
+          type: string
+          example: O1
+        credits:
+          type: integer
+          example: 3
+        date:
+          type: string
+          format: date-time
+          example: "2027-01-18T10:00:00"
+        statut:
+          type: string
+          enum:
+            - confirmée
+          example: confirmée
+
+    Erreur:
+      type: object
+      properties:
+        message:
+          type: string
+          example: L'option est complète.
