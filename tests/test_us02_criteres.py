@@ -115,3 +115,14 @@ def test_critere_9_inscriptions_closes():
     assert reponse.status_code == 400
     texte = message(reponse)
     assert "fermée" in texte or "close" in texte
+
+    
+def test_exemple_5_karim_prerequis_10_accepte():
+    reponse, repository = poster("Karim", "O3", LUNDI_10H)
+
+    assert reponse.status_code == 201
+    assert reponse.json()["statut"] == "confirmée"
+
+    inscriptions = repository.inscriptions_etudiant("Karim")
+    assert len(inscriptions) == 1
+    assert inscriptions[0].option_id == "O3"
