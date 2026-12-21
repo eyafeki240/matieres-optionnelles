@@ -1,3 +1,4 @@
+
 """US-02 : un test par critère d'acceptation (9 critères).
 
 Chaque test envoie une vraie requête à l'API, branchée sur le vrai Service
@@ -116,7 +117,7 @@ def test_critere_9_inscriptions_closes():
     texte = message(reponse)
     assert "fermée" in texte or "close" in texte
 
-    
+
 def test_exemple_5_karim_prerequis_10_accepte():
     reponse, repository = poster("Karim", "O3", LUNDI_10H)
 
