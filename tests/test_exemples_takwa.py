@@ -125,3 +125,47 @@ def test_exemple_18_place_disponible_exactement_apres_24_heures():
     assert reponse.json()["statut"] == "confirmée"
     inscriptions = repository.inscriptions_etudiant("Sami")
     assert any(i.option_id == "O7" for i in inscriptions)
+
+def test_exemple_1_sami_s_inscrit_a_o1():
+    reponse, repository = poster("Sami", "O1", datetime(2027, 1, 18, 10, 0))
+    assert reponse.status_code == 201
+
+
+def test_exemple_2_sami_atteint_12_credits_avec_o2():
+    reponse, repository = poster("Sami", "O2", datetime(2027, 1, 18, 10, 0))
+    assert reponse.status_code == 201
+
+
+def test_exemple_3_omar_depasse_12_credits():
+    reponse, repository = poster("Omar", "O2", datetime(2027, 1, 18, 10, 0))
+    assert reponse.status_code == 400
+
+
+def test_exemple_4_redoublante_refusee_en_ligne():
+    reponse, repository = poster("Rim", "O1", datetime(2027, 1, 18, 10, 0))
+    assert reponse.status_code == 400
+
+
+def test_exemple_5_karim_prerequis_10_accepte():
+    reponse, repository = poster("Karim", "O3", datetime(2027, 1, 18, 10, 0))
+    assert reponse.status_code == 201
+
+
+def test_exemple_6_lina_prerequis_999_refuse():
+    reponse, repository = poster("Lina", "O3", datetime(2027, 1, 18, 10, 0))
+    assert reponse.status_code == 400
+
+
+def test_exemple_7_conflit_horaire_refuse():
+    reponse, repository = poster("Sami", "O4", datetime(2027, 1, 18, 10, 0))
+    assert reponse.status_code == 400
+
+
+def test_exemple_15_inscription_avant_ouverture_refusee():
+    reponse, repository = poster("Sami", "O1", datetime(2027, 1, 17, 23, 0))
+    assert reponse.status_code == 400
+
+
+def test_exemple_16_inscription_apres_cloture_refusee():
+    reponse, repository = poster("Sami", "O1", datetime(2027, 2, 5, 18, 1))
+    assert reponse.status_code == 400
