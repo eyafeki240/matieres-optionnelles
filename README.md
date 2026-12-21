@@ -2,72 +2,55 @@
 
 ## Présentation du projet
 
-Ce projet consiste à concevoir un système de gestion des inscriptions aux matières optionnelles destiné aux étudiants de troisième année.
+Ce projet consiste à concevoir une plateforme de gestion des inscriptions aux matières optionnelles destinée aux étudiants de troisième année.
 
-La plateforme permet aux étudiants concernés de consulter les matières optionnelles disponibles et de s'y inscrire en ligne, tout en respectant les règles pédagogiques et les contraintes définies par l'établissement.
-
-## Objectifs
-
-- Faciliter la gestion des inscriptions aux matières optionnelles.
-- Automatiser la vérification des conditions d'inscription.
-- Gérer les capacités des matières et les places réservées.
-- Éviter les conflits d'emploi du temps.
-- Permettre au coordinateur pédagogique de suivre les inscriptions et les statistiques.
+La plateforme permet de consulter les matières disponibles, de s'y inscrire et de gérer les inscriptions selon les règles pédagogiques de l'établissement.
 
 ## Acteurs du système
 
-- **Étudiant :** consulte les options, s'inscrit et peut annuler son inscription pendant la période autorisée.
+- **Étudiant :** consulte les matières, s'inscrit et annule une inscription selon les règles.
 - **Secrétaire :** inscrit les étudiants redoublants.
-- **Responsable pédagogique:** gère les matières optionnelles, les capacités et les inscriptions exceptionnelles autorisées.
+- **Responsable pédagogique :** gère l'offre des matières, les capacités et les inscriptions exceptionnelles.
 - **Enseignant :** consulte la liste des étudiants inscrits à ses matières.
-
-## Principales fonctionnalités
-
-- Consultation des matières optionnelles disponibles.
-- Inscription et désinscription en ligne.
-- Vérification automatique des prérequis.
-- Contrôle du nombre de crédits.
-- Vérification des conflits d'horaires.
-- Gestion des capacités et des places réservées par parcours.
-- Gestion des matières optionnelles par le coordinateur.
-- Consultation des statistiques par le coordinateur.
-
-## Règles importantes
-
-- L'inscription est soumise à des conditions pédagogiques et administratives.
-- Un étudiant doit obtenir au minimum 9 crédits et ne peut pas dépasser 12 crédits.
-- Une matière optionnelle possède une capacité maximale.
-- Les conflits d'horaires entre matières ne sont pas autorisés.
-- Les inscriptions et désinscriptions sont possibles uniquement pendant la période définie.
-- Une place libérée après une désinscription reste occupée pendant 24 heures.
 
 ## Organisation du dépôt
 
 ```text
 matieres-optionnelles/
-│
+├── README.md
 ├── docs/
-│   ├── exigences.md
-│   └── stories/
-│
+│   ├── stories/
+│   ├── modeles/
+│   └── api/
 ├── tp/
-│   ├── TP1-cadrage.md
-│   ├── fatma_ben_hamouda__M1.md
-│   ├── eya_feki__M2.md
-│   ├── takwa_kebayer__M3.md
-│   └── sywar_ajbouni__M4.md
-│
-└── README.md
+├── app/
+├── tests/
+└── .github/
+    └── workflows/
 ```
 
-## Équipe du projet
+## Technologies
 
-- Fatma Ben Hamouda
-- Eya Feki
-- Takwa Kebayer
-- Sywar Ajbouni
+- Python
+- API REST
+- Git et GitHub
+- GitHub Actions
+- Tests automatisés avec pytest
 
-## État du projet
+## Tests
 
-Projet réalisé dans le cadre du module Génie Logiciel.
+Pour installer les dépendances :
 
+```bash
+pip install -r requirements.txt
+```
+
+Pour exécuter les tests :
+
+```bash
+pytest -v
+```
+
+## Workflow de contribution
+
+Les corrections des TP1 à TP4 sont réalisées sur la branche `correction-tp1-tp4`. Les modifications sont proposées dans une Pull Request vers `main`, puis soumises à la validation du professeur.
