@@ -61,11 +61,23 @@ class ServiceInscription:
                     "Le prérequis n'est pas validé."
                 )
 
-        # 6. Vérifier le nombre maximal de crédits
+        # Récupérer les inscriptions actuelles de l'étudiant
         inscriptions_etudiant = (
             self.repository.inscriptions_etudiant(etudiant.id)
         )
 
+        # 6. Vérifier si l'étudiant est déjà inscrit
+        deja_inscrit = any(
+            i.option_id == option.id
+            for i in inscriptions_etudiant
+        )
+
+        if deja_inscrit:
+            raise Conflit(
+                "L'étudiant est déjà inscrit à cette option."
+            )
+
+        # 7. Vérifier le nombre maximal de crédits
         credits_actuels = etudiant.credits_existants + sum(
             self.repository.trouver_option(i.option_id).credits
             for i in inscriptions_etudiant
@@ -76,7 +88,7 @@ class ServiceInscription:
                 "Le maximum de 12 crédits serait dépassé."
             )
 
-        # 7. Vérifier les conflits d'horaires
+        # 8. Vérifier les conflits d'horaires
         creneaux = list(etudiant.creneaux_existants)
 
         for inscription in inscriptions_etudiant:
@@ -98,7 +110,7 @@ class ServiceInscription:
                         "Un conflit d'horaire a été détecté."
                     )
 
-        # 8. Interdire une réinscription après désinscription
+        # 9. Interdire une réinscription après désinscription
         historique = self.repository.desinscriptions_etudiant(
             etudiant.id
         )
@@ -111,17 +123,6 @@ class ServiceInscription:
         if deja_quittee:
             raise RegleNonRespectee(
                 "Vous ne pouvez pas vous réinscrire à une option quittée."
-            )
-
-        # 9. Vérifier si l'étudiant est déjà inscrit
-        deja_inscrit = any(
-            i.option_id == option.id
-            for i in inscriptions_etudiant
-        )
-
-        if deja_inscrit:
-            raise Conflit(
-                "L'étudiant est déjà inscrit à cette option."
             )
 
         # 10. Calculer les places occupées
